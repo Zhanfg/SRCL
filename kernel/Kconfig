@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config SRCL_PROBE
+	tristate "SRCL read-only interface probe"
+	depends on MODULES
+	help
+	  Optional ABI handshake for testing a dedicated device interface.
+	  Does not modify kernel objects, policies or resource visibility.

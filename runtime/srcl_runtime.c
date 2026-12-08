@@ -89,6 +89,9 @@ static void receive(struct worker *w,unsigned objects,uint64_t *ticket,struct sr
 int srcl_run(const int *fds,size_t nfds,unsigned workers,srcl_worker fn,void *arg,struct srcl_rt_stats *stats)
 {
     if(!fds || !nfds || nfds>SRCL_RT_MAX || !workers || workers>SRCL_RT_MAX || !fn || !stats) return EINVAL;
+    struct sigaction action;
+    if(sigaction(SIGCHLD,NULL,&action)<0) return errno;
+    if(action.sa_handler!=SIG_DFL || (action.sa_flags&SA_NOCLDWAIT)) return EINVAL;
     struct stat ids[SRCL_RT_MAX];
     int pins[SRCL_RT_MAX],pairs[SRCL_RT_MAX][2],sigfd=-1,error=0;
     unsigned handles[SRCL_RT_MAX],objects=0,live=0;
@@ -139,8 +142,9 @@ int srcl_run(const int *fds,size_t nfds,unsigned workers,srcl_worker fn,void *ar
             while(read(sigfd,&si,sizeof(si))==(ssize_t)sizeof(si)) {}
         }
         for(unsigned i=0;i<workers;++i) if(w[i].pid>0) {
-            int status;pid_t pid=waitpid(w[i].pid,&status,WNOHANG);
-            if(pid<0 && errno!=EINTR) {error=errno;goto restore;}
+            int status;pid_t pid;
+            do pid=waitpid(w[i].pid,&status,WNOHANG);while(pid<0 && errno==EINTR);
+            if(pid<0) {error=errno;goto restore;}
             if(pid>0) {
                 if(w[i].state==ACTIVE) ++stats->reaped_grants;
                 if(!WIFEXITED(status) || WEXITSTATUS(status)) ++stats->failures;

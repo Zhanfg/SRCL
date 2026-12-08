@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <sys/mman.h>
 #include <unistd.h>
+#include <time.h>
 struct context { char *data; int signal[2],ready[2]; };
 static int work(int fd,unsigned i,const unsigned *h,void *arg)
 {
@@ -17,13 +18,17 @@ static int work(int fd,unsigned i,const unsigned *h,void *arg)
         assert(!srcl_acquire(fd,&r,1));c->data[0]='A';
         assert(write(c->signal[1],"x",1)==1);
         assert(read(c->ready[0],&x,1)==1);
-        /* Deliberate exit without release. Supervisor reaps before regrant. */
+        /* Closing the connection must not release a live worker's grant. */
+        close(fd);
+        struct timespec delay={0,20000000};
+        nanosleep(&delay,NULL);
+        c->data[2]='D';
         return 1;
     }
     if(i==1) {
         assert(read(c->signal[0],&x,1)==1);
         assert(write(c->ready[1],"x",1)==1);
-        assert(!srcl_acquire(fd,&r,1));assert(c->data[0]=='A');c->data[0]='B';
+        assert(!srcl_acquire(fd,&r,1));assert(c->data[0]=='A' && c->data[2]=='D');c->data[0]='B';
     } else {
         assert(!srcl_acquire(fd,&r,1));c->data[1]='C';
     }
