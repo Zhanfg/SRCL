@@ -1,2 +1,2 @@
-# Protocol (draft, not frozen ABI)
-Specify version, size, operation, object handle, range, access mode, result and errors. Fixed-width fields and trusted validation of bounds, overflow, permissions and lifetime. Never trust raw pointers or client-provided identity. Test aliasing and independent opens of one object.
+# Protocol v1 (experimental)
+runtime/include/srcl/runtime.h defines the fixed 648-byte same-ABI little-endian packet/reply and one SCM_RIGHTS FD per operation. Up to eight operations, 64 bytes each. No client pointers or claimed object identifiers. Validate descriptor kind, mode, bounds and count before admission. Positive errno and count of completed operations; partial effects possible on I/O failure. No durable cross-architecture compatibility claim.
