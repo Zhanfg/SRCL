@@ -52,3 +52,11 @@ build/test_adaptive: core/src/adaptive.c core/src/dynamic_index.c core/src/confl
 test-adaptive: build/test_adaptive
 	timeout 90 ./build/test_adaptive
 test: test-adaptive
+all: build/test_partitioned
+build/test_partitioned: core/src/partitioned.c core/src/conflict.c tests/test_partitioned.c core/include/srcl/partitioned.h core/include/srcl/admission.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Icore/include core/src/partitioned.c core/src/conflict.c tests/test_partitioned.c -o $@
+.PHONY: test-partitioned
+test-partitioned: build/test_partitioned
+	timeout 90 ./build/test_partitioned
+test: test-partitioned

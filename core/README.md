@@ -3,3 +3,5 @@ Implemented: interval conflict predicate and bounded complete-set admission refe
 This is a comparison baseline, not a new scalable index or security boundary. Clients must cooperate and use IDs assigned in one identity domain. Raw shared-memory accesses bypass the protocol. Process exit outside the mutex can strand a grant; quiescent domain reset is required. Fairness and progress under contention are not proved.
 
 Adaptive coordinator: see research/adaptive-admission.md. Run make test-adaptive.
+
+Partitioned reference: see research/partitioned-admission.md; run make test-partitioned.
