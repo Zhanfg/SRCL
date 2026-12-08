@@ -2,25 +2,29 @@
 
 **Shared Resource Coordination Layer**
 
-An additive resource coordination framework for Linux and Android, sharing the host kernel without replacing its native resource-management mechanisms.
-
-## Research scope
-
-- Concurrent access to the same real file or shared-memory object.
-- Composable resource coordination and deadlock prevention by construction.
-- Versioned, permission-checked interfaces between native Android clients and kernel components.
-- Bounded resource usage, measurable overhead, and transparent diagnostics.
-
-## Initial targets
-
-- Android GKI 6.6 (ARM64), followed by separately validated 6.12 and 6.18 adapters.
-- A portable coordination model, Android integration prototype, and independent kernel interface.
-- Reproducible concurrency, ABI, boot, and performance tests.
+Additive, opt-in resource coordination research for Linux and Android, preserving the host kernel's native resource semantics.
 
 ## Status
+Early scaffold: portable interval-conflict predicate and finite-domain test source implemented. Coordinator, Android bridge, kernel interface and formal verification are planned. No validated device support yet.
 
-Research and design stage. No production implementation, verified device support, or system-wide deadlock-free guarantee is claimed.
+## Layout
+| Path | Role |
+|---|---|
+| core | Reference model and future data structure |
+| kernel | Authorized kernel integration |
+| adapters | Per-kernel adapters |
+| runtime | Native runtime |
+| android | Android integration |
+| protocol | Interface contract |
+| verification | Correctness obligations |
+| benchmarks | Evaluation |
+| tests | Host and device tests |
+| docs | Architecture and evidence |
+| research | Manuscript and research notes |
+
+Run `make test` on a C11 host. See [status](docs/status.md) and [architecture](docs/architecture.md).
+
+Targets: Android GKI ARM64 6.6 first; 6.12 and 6.18 independently validated later.
 
 ## License
-
-GPL-2.0-only. Third-party contributions and dependencies must be compatible with the applicable licensing requirements.
+GPL-2.0-only. Review third-party licensing before imports.

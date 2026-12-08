@@ -1,0 +1,7 @@
+/build/
+*.o
+*.ko
+*.aux
+*.log
+*.out
+*.pdf
