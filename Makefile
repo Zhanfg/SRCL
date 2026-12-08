@@ -74,3 +74,11 @@ build/partition_bench: benchmarks/partition_bench.c core/src/compact.c core/src/
 .PHONY: bench-partition
 bench-partition: build/partition_bench
 	timeout 120 ./build/partition_bench
+all: build/test_runtime
+build/test_runtime: runtime/srcl_runtime.c runtime/srcl_runtime.h core/src/conflict.c tests/test_runtime.c core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -Icore/include -Iruntime core/src/conflict.c runtime/srcl_runtime.c tests/test_runtime.c -o $@
+.PHONY: test-runtime
+test-runtime: build/test_runtime
+	timeout 30 ./build/test_runtime
+test: test-runtime

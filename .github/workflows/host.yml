@@ -17,6 +17,7 @@ jobs:
       - run: make clean && make test CC=${{ matrix.cc }} CFLAGS="-O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer"
 
       - run: python3 verification/admission_model.py
+      - run: python3 verification/composition.py
 
       - run: python3 research/tools/test_preflight.py
   index-benchmark:

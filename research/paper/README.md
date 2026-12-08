@@ -1,0 +1,2 @@
+# Manuscript release gate
+The existing LaTeX file remains an outline, not a submission. No research claim may be published without reproducible evidence and a related-work distinction. Before presenting a complete manuscript: run editorial preflight, review prose manually, compare with a documented corpus of lawfully obtained relevant full texts and prior drafts, verify citations against the source, and record all flags and coverage. No claim of AI detector evasion or comprehensive plagiarism coverage. Full manuscript and corpus review remain pending.

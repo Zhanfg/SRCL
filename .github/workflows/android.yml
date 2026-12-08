@@ -1,0 +1,20 @@
+name: Android native build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sdkmanager 'ndk;27.2.12479018'
+          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018" sh android/build.sh
+          file build/android/srcl-runtime-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-arm64-smoke
+          path: build/android/srcl-runtime-smoke

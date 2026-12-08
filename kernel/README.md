@@ -1,2 +1,2 @@
-# Kernel interface (planned)
-Enumerated, permission-checked operations on owned or explicitly shared resources. Preserve native VFS, MM, Binder and locking. No arbitrary kernel-memory access, concealed mappings or security-state manipulation. No driver or patch yet. Validate KMI/ABI and deployment separately.
+# Kernel integration boundary
+The supervised runtime needs no additional kernel patch for cooperative file sharing. A new kernel component is justified only for a specific authorized operation unavailable via native UAPI. GKI version targets are separate build/ABI/device obligations; no kernel module or patch is required or provided by this user-space prototype. Preserve native VFS/MM/SELinux and diagnostics. No arbitrary kernel memory mutation, concealed mappings, or security-state bypass.
