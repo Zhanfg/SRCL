@@ -10,11 +10,24 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          if [ ! -x "$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android28-clang" ]; then sdkmanager 'ndk;27.2.12479018'; fi
-          ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018" sh android/build.sh
-          file build/android/srcl-runtime-smoke
+      - name: Acquire pinned official NDK
+        run: |
+          set -eu
+          curl --fail --location --retry 3 --silent --show-error https://dl.google.com/android/repository/android-ndk-r27c-linux.zip -o "$RUNNER_TEMP/ndk.zip"
+          printf '%s  %s\n' 090e8083a715fdb1a3e402d0763c388abb03fb4e "$RUNNER_TEMP/ndk.zip" | sha1sum -c -
+          unzip -q "$RUNNER_TEMP/ndk.zip" -d "$RUNNER_TEMP"
+          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/android-ndk-r27c" >> "$GITHUB_ENV"
+      - name: Build native supervisor and broker
+        run: |
+          sh android/build.sh
+          cmake -S runtime -B build/android-broker -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28
+          cmake --build build/android-broker --parallel 2
+          file build/android/srcl-runtime-smoke build/android-broker/runtimed build/android-broker/srcl_smoke
       - uses: actions/upload-artifact@v4
         with:
-          name: android-arm64-smoke
-          path: build/android/srcl-runtime-smoke
+          name: android-arm64-native
+          path: |
+            build/android/srcl-runtime-smoke
+            build/android-broker/runtimed
+            build/android-broker/srcl_smoke
+            build/android-broker/libsrcl_runtime.so

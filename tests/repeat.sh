@@ -15,6 +15,9 @@ for cc in gcc clang; do
         make test CC="$cc"
         i=$((i+1))
     done
+    cmake -S runtime -B "build/broker-$cc" -DCMAKE_C_COMPILER="$cc"
+    cmake --build "build/broker-$cc" --parallel 2
+    timeout 30 "build/broker-$cc/srcl_smoke"
     make clean
     make test CC="$cc" CFLAGS="-O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer"
 done

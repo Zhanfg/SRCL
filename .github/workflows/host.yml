@@ -20,6 +20,7 @@ jobs:
       - run: python3 verification/composition.py
 
       - run: python3 research/tools/test_preflight.py
+      - run: cmake -S runtime -B build/runtime -DCMAKE_C_COMPILER=${{ matrix.cc }} && cmake --build build/runtime --parallel 2 && timeout 30 build/runtime/srcl_smoke
   index-benchmark:
     runs-on: ubuntu-latest
     steps:
