@@ -68,3 +68,9 @@ build/test_compact: core/src/compact.c core/src/partitioned.c core/src/conflict.
 test-compact: build/test_compact
 	timeout 90 ./build/test_compact
 test: test-compact
+build/partition_bench: benchmarks/partition_bench.c core/src/compact.c core/src/partitioned.c core/src/conflict.c core/include/srcl/compact.h core/include/srcl/partitioned.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Icore/include core/src/compact.c core/src/partitioned.c core/src/conflict.c benchmarks/partition_bench.c -o $@
+.PHONY: bench-partition
+bench-partition: build/partition_bench
+	timeout 120 ./build/partition_bench

@@ -204,7 +204,7 @@ enum srcl_result srcl_compact_release(struct srcl_compact *p,unsigned c)
         struct srcl_compact_shard *a=&p->shards[j];
         size_t keep=0;
         for(size_t k=0;k<a->count;++k)
-            if(a->refs[k]/SRCL_RANGES!=c) a->refs[keep++]=a->refs[k];
+            if((unsigned)a->refs[k]/SRCL_RANGES!=c) a->refs[keep++]=a->refs[k];
         a->count=keep;
         update_mode(p,a);
     }
