@@ -18,3 +18,16 @@ build/test_admission: core/src/admission.c core/src/conflict.c tests/test_admiss
 test-admission: build/test_admission
 	timeout 15 ./build/test_admission
 test: test-admission
+all: build/test_index
+build/test_index: core/src/index.c core/src/conflict.c tests/test_index.c core/include/srcl/index.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -Icore/include core/src/index.c core/src/conflict.c tests/test_index.c -o $@
+.PHONY: test-index bench-index
+test-index: build/test_index
+	./build/test_index
+test: test-index
+build/index_bench: core/src/index.c core/src/conflict.c benchmarks/index_bench.c core/include/srcl/index.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -Icore/include core/src/index.c core/src/conflict.c benchmarks/index_bench.c -o $@
+bench-index: build/index_bench
+	./build/index_bench

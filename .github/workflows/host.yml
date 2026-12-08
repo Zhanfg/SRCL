@@ -19,3 +19,17 @@ jobs:
       - run: python3 verification/admission_model.py
 
       - run: python3 research/tools/test_preflight.py
+  index-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          uname -m
+          lscpu | grep -E 'Model name|CPU\(s\):'
+          gcc --version | head -1
+          make build/index_bench CC=gcc
+          ./build/index_bench | tee index-bench.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: index-bench
+          path: index-bench.csv

@@ -1,2 +1,4 @@
-# Evaluation plan
-Compare equivalent semantics against a coarse mutex, ordered locking and conventional interval coordination. The current admission implementation is a bounded linear-scan baseline; it is not a novel index. Evaluate sorted interval arrays and augmented trees next, including mutation costs and memory locality. Record throughput, latency quantiles, CPU time, memory, context switches and measured energy where available. No performance claim yet.
+# Evaluation
+Run make bench-index for a single-threaded comparison of linear scan and sorted prefix-max lookup over fixed snapshots. Reports CSV with three trials, query latency, rebuild cost, storage and conflict count. Same deterministic query streams and object counts; a full per-query differential pass precedes timing. Results vary by host and cache state; not an end-to-end coordinator benchmark.
+
+Future: evaluate dynamic mutation, contention, process lifetime, native lock baselines, Android ARM64 and energy. Compare equivalent semantics, record hardware, kernel/config, compiler, workloads and repeated trials. No universal performance claim.
