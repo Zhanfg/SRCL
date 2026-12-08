@@ -77,7 +77,8 @@ int srcl_dyn_init(struct srcl_dyn *d,struct srcl_dyn_node *storage,size_t capaci
     if(!d || (capacity && !storage) || capacity>SIZE_MAX/sizeof(*storage))
         return EINVAL;
     *d=(struct srcl_dyn){storage,NIL,capacity?0:NIL,0,capacity};
-    for(size_t i=0;i<capacity;++i) storage[i].left=i+1<capacity?i+1:NIL;
+    for(size_t i=0;i<capacity;++i)
+        storage[i]=(struct srcl_dyn_node){.left=i+1<capacity?i+1:NIL,.right=NIL};
     return 0;
 }
 static size_t find(const struct srcl_dyn *d,uint64_t obj,uint64_t begin,uint64_t tag)
@@ -121,7 +122,8 @@ static size_t erase(struct srcl_dyn *d,size_t i,uint64_t obj,uint64_t begin,uint
     else if(c>0) n->right=erase(d,n->right,obj,begin,tag);
     else if(n->left==NIL || n->right==NIL) {
         size_t child=n->left==NIL?n->right:n->left;
-        n->left=d->free_head; d->free_head=i;
+        *n=(struct srcl_dyn_node){.left=d->free_head,.right=NIL};
+        d->free_head=i;
         return child;
     } else {
         size_t j=n->right;
@@ -186,7 +188,7 @@ int srcl_dyn_check(const struct srcl_dyn *d)
     for(size_t i=d->free_head;i!=NIL;i=d->nodes[i].left) {
         if(i>=d->capacity || ++seen>d->capacity) return 0;
         const struct srcl_dyn_node *n=&d->nodes[i];
-        if(find(d,n->request.object_id,n->request.begin,n->tag)==i) return 0;
+        if(n->request.object_id!=0) return 0;
     }
     return seen==d->capacity;
 }

@@ -13,7 +13,7 @@ static struct srcl_request gen(void)
 enum { N=128 };
 int main(void)
 {
-    struct srcl_dyn_node nodes[N]={0};
+    struct srcl_dyn_node nodes[N];
     struct srcl_dyn d;
     struct srcl_request r[N];
     unsigned active[N]={0},changes=0,queries=0;
