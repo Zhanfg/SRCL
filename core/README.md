@@ -5,3 +5,5 @@ This is a comparison baseline, not a new scalable index or security boundary. Cl
 Adaptive coordinator: see research/adaptive-admission.md. Run make test-adaptive.
 
 Partitioned reference: see research/partitioned-admission.md; run make test-partitioned.
+
+Compact adaptive partitions: see research/compact-partitions.md; run make test-compact.

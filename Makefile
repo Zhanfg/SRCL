@@ -60,3 +60,11 @@ build/test_partitioned: core/src/partitioned.c core/src/conflict.c tests/test_pa
 test-partitioned: build/test_partitioned
 	timeout 90 ./build/test_partitioned
 test: test-partitioned
+all: build/test_compact
+build/test_compact: core/src/compact.c core/src/partitioned.c core/src/conflict.c tests/test_compact.c core/include/srcl/compact.h core/include/srcl/partitioned.h core/include/srcl/admission.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Icore/include core/src/compact.c core/src/partitioned.c core/src/conflict.c tests/test_compact.c -o $@
+.PHONY: test-compact
+test-compact: build/test_compact
+	timeout 90 ./build/test_compact
+test: test-compact
