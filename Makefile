@@ -44,3 +44,11 @@ build/dynamic_bench: core/src/dynamic_index.c core/src/index.c core/src/conflict
 	$(CC) $(CFLAGS) -Icore/include core/src/dynamic_index.c core/src/index.c core/src/conflict.c benchmarks/dynamic_bench.c -o $@
 bench-dynamic: build/dynamic_bench
 	./build/dynamic_bench
+all: build/test_adaptive
+build/test_adaptive: core/src/adaptive.c core/src/dynamic_index.c core/src/conflict.c tests/test_adaptive.c core/include/srcl/adaptive.h core/include/srcl/dynamic_index.h core/include/srcl/admission.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Icore/include core/src/adaptive.c core/src/dynamic_index.c core/src/conflict.c tests/test_adaptive.c -o $@
+.PHONY: test-adaptive
+test-adaptive: build/test_adaptive
+	timeout 90 ./build/test_adaptive
+test: test-adaptive
