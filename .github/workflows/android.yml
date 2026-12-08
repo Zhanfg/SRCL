@@ -8,26 +8,27 @@ permissions:
 jobs:
   arm64:
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Acquire pinned official NDK
+      - name: Resolve pinned NDK r27c
+        shell: bash
         run: |
-          set -eu
-          curl --fail --location --retry 3 --silent --show-error https://dl.google.com/android/repository/android-ndk-r27c-linux.zip -o "$RUNNER_TEMP/ndk.zip"
-          printf '%s  %s\n' 090e8083a715fdb1a3e402d0763c388abb03fb4e "$RUNNER_TEMP/ndk.zip" | sha1sum -c -
-          unzip -q "$RUNNER_TEMP/ndk.zip" -d "$RUNNER_TEMP"
-          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/android-ndk-r27c" >> "$GITHUB_ENV"
-      - name: Build native supervisor and broker
-        run: |
+          set -euo pipefail
+          root="${ANDROID_HOME:-/opt/android-sdk}/ndk/27.2.12479018"
+          if [ ! -x "$root/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android28-clang" ]; then
+            archive="$RUNNER_TEMP/android-ndk-r27c-linux.zip"
+            curl --fail --location --retry 3 --max-time 600 https://dl.google.com/android/repository/android-ndk-r27c-linux.zip -o "$archive"
+            echo "090e8083a715fdb1a3e402d0763c388abb03fb4e  $archive" | sha1sum -c -
+            unzip -q "$archive" -d "$RUNNER_TEMP"
+            root="$RUNNER_TEMP/android-ndk-r27c"
+          fi
+          echo "ANDROID_NDK_HOME=$root" >> "$GITHUB_ENV"
+          cat "$root/source.properties"
+      - run: |
           sh android/build.sh
-          cmake -S runtime -B build/android-broker -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28
-          cmake --build build/android-broker --parallel 2
-          file build/android/srcl-runtime-smoke build/android-broker/runtimed build/android-broker/srcl_smoke
+          file build/android/*
       - uses: actions/upload-artifact@v4
         with:
           name: android-arm64-native
-          path: |
-            build/android/srcl-runtime-smoke
-            build/android-broker/runtimed
-            build/android-broker/srcl_smoke
-            build/android-broker/libsrcl_runtime.so
+          path: build/android/

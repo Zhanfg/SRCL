@@ -11,3 +11,6 @@
 Module.symvers
 modules.order
 __pycache__/
+
+/repeat-results/
+__pycache__/

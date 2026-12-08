@@ -82,3 +82,14 @@ build/test_runtime: runtime/srcl_runtime.c runtime/srcl_runtime.h core/src/confl
 test-runtime: build/test_runtime
 	timeout 30 ./build/test_runtime
 test: test-runtime
+all: build/test_broker build/runtimed
+build/test_broker: runtime/src/broker.c runtime/tests/smoke.c runtime/include/srcl/runtime.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Iruntime/include runtime/src/broker.c runtime/tests/smoke.c -o $@
+build/runtimed: runtime/src/broker.c runtime/src/runtimed.c runtime/include/srcl/runtime.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Iruntime/include runtime/src/broker.c runtime/src/runtimed.c -o $@
+.PHONY: test-broker
+test-broker: build/test_broker
+	timeout 30 ./build/test_broker
+test: test-broker

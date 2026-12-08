@@ -5,7 +5,7 @@
 Additive, opt-in resource coordination research for Linux and Android, preserving the host kernel's native resource semantics.
 
 ## Status
-Early scaffold: portable interval-conflict predicate and finite-domain test source implemented. Coordinator, Android bridge, kernel interface and formal verification are planned. No validated device support yet.
+Research prototype: conflict model, multiple host coordination/index comparators, a supervised cooperative runtime, an unprivileged descriptor-based I/O broker, and an optional read-only kernel ABI probe. Android ARM64 build and on-device qualification are separate. These components are not a universal deadlock-free kernel or a production device release. See [independent reproduction](research/reproduction.md) before using results.
 
 ## Layout
 | Path | Role |
