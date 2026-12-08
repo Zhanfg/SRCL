@@ -33,3 +33,18 @@ jobs:
         with:
           name: index-bench
           path: index-bench.csv
+  dynamic-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          uname -m
+          lscpu | grep 'Model name'
+          gcc --version | head -1
+          make build/dynamic_bench CC=gcc
+          ./build/dynamic_bench | tee dynamic-bench.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dynamic-bench
+          path: dynamic-bench.csv

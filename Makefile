@@ -31,3 +31,16 @@ build/index_bench: core/src/index.c core/src/conflict.c benchmarks/index_bench.c
 	$(CC) $(CFLAGS) -Icore/include core/src/index.c core/src/conflict.c benchmarks/index_bench.c -o $@
 bench-index: build/index_bench
 	./build/index_bench
+all: build/test_dynamic_index
+build/test_dynamic_index: core/src/dynamic_index.c core/src/conflict.c tests/test_dynamic_index.c core/include/srcl/dynamic_index.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -Icore/include core/src/dynamic_index.c core/src/conflict.c tests/test_dynamic_index.c -o $@
+.PHONY: test-dynamic bench-dynamic
+test-dynamic: build/test_dynamic_index
+	./build/test_dynamic_index
+test: test-dynamic
+build/dynamic_bench: core/src/dynamic_index.c core/src/index.c core/src/conflict.c benchmarks/dynamic_bench.c core/include/srcl/dynamic_index.h core/include/srcl/index.h core/include/srcl/conflict.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -Icore/include core/src/dynamic_index.c core/src/index.c core/src/conflict.c benchmarks/dynamic_bench.c -o $@
+bench-dynamic: build/dynamic_bench
+	./build/dynamic_bench
