@@ -13,3 +13,5 @@ python3 verification/representation_equivalence.py. A later manuscript must
 distinguish established interval algebra from independently established new
 results. Continue literature review and exact-semantics comparator evaluation;
 do not treat a practical combination as proof of originality.
+
+See [dynamic ownership](dynamic-ownership.md) for the owner-only deletion lower bound and logarithmic endpoint query reference.
