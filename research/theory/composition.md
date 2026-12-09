@@ -129,6 +129,6 @@ Run python3 verification/compositional_admission.py. It checks finite
 projection equivalence, all directed graphs on three pending vertices,
 a local-order cycle, and a small explicit interleaving refinement model
 with separate per-domain publication steps. A deliberately weakened model
-that validates each domain separately before unguarded full publication
+that releases all guards after validation and publishes without them
 produces an incompatible-grant witness. The model does not validate compiled
 C, real-time bounds, or unbounded concurrency.

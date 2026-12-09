@@ -93,7 +93,7 @@ def explore(req,broken=False):
             # Uncommitted projection differences must be guarded by the
             # client that owns the changed record.
             diff=records[k]^expected
-            if diff and (g[k]<0 or diff!=(1<<g[k])):
+            if not broken and diff and (g[k]<0 or diff!=(1<<g[k])):
                 return fail(s,"unguarded partial publication")
         for i,p in enumerate(ph):
             h=list(ph);a=list(g);r=list(records);l=live
@@ -113,7 +113,8 @@ def explore(req,broken=False):
                 assert len(held)==len(ds)
                 bad=any(req[i][k] and req[j][k] and max(req[i][k],req[j][k])==2
                         for k in ds for j in range(n) if records[k]>>j&1)
-                assert bad==any(conflict(req[i],req[j]) for j in range(n) if live>>j&1)
+                if not broken:
+                    assert bad==any(conflict(req[i],req[j]) for j in range(n) if live>>j&1)
                 h[i]=9 if bad else 2;action="deny" if bad else "validate"
                 if broken and not bad:
                     for k in held:a[k]=-1
@@ -141,6 +142,6 @@ def main():
         assert isinstance(result[1],int),result
         print("PASS: atomic publication",req,result,"(states, transitions)")
     witness=explore(fixtures[0],broken=True)
-    assert isinstance(witness[1],list)
+    assert isinstance(witness[1],list) and witness[1][-1]=="incompatible committed grants"
     print("PASS: weakened publication rejected:", " -> ".join(witness[1]))
 if __name__=="__main__":main()
