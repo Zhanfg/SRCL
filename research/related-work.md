@@ -15,3 +15,5 @@ This is a targeted bibliographic review, not a systematic novelty search. Refere
 | [Linux OFD record locks](https://man7.org/linux/man-pages/man2/F_OFD_SETLK.2const.html) | Advisory byte-range locking | Practical host baseline |
 
 The proposed research gap is a hypothesis: efficient, composable admission for explicitly cooperating shared-resource clients on a common host kernel. Existing literature may already address this. Establish a precise distinction before claiming novelty.
+
+See [prior-art distinction](prior-art-distinction.md) for the detailed comparative review, including MRLock and VLLR.
