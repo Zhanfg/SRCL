@@ -1,0 +1,29 @@
+name: Extended validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extended:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -o pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          uname -a > evidence/host.txt
+          ${{ matrix.cc }} --version > evidence/compiler.txt
+          python3 verification/extended.py --cc ${{ matrix.cc }} --seeds --stress | tee evidence/extended.log
+          make test-broker-boundaries CC=${{ matrix.cc }} | tee evidence/broker.log
+          make clean
+          make test-broker-boundaries CC=${{ matrix.cc }} CFLAGS="-O1 -g -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=address,undefined -fno-omit-frame-pointer" | tee evidence/broker-san.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-${{ matrix.cc }}
+          path: evidence/

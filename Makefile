@@ -93,3 +93,11 @@ build/runtimed: runtime/src/broker.c runtime/src/runtimed.c runtime/include/srcl
 test-broker: build/test_broker
 	timeout 30 ./build/test_broker
 test: test-broker
+all: build/test_broker_boundaries
+build/test_broker_boundaries: runtime/src/broker.c runtime/tests/boundaries.c runtime/include/srcl/runtime.h
+	mkdir -p build
+	$(CC) $(CFLAGS) -pthread -Iruntime/include runtime/src/broker.c runtime/tests/boundaries.c -o $@
+.PHONY: test-broker-boundaries
+test-broker-boundaries: build/test_broker_boundaries
+	timeout 60 ./build/test_broker_boundaries
+test: test-broker-boundaries

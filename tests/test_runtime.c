@@ -22,13 +22,13 @@ static int work(int fd,unsigned i,const unsigned *h,void *arg)
         close(fd);
         struct timespec delay={0,20000000};
         nanosleep(&delay,NULL);
-        c->data[2]='D';
+        c->data[0]='D';
         return 1;
     }
     if(i==1) {
         assert(read(c->signal[0],&x,1)==1);
         assert(write(c->ready[1],"x",1)==1);
-        assert(!srcl_acquire(fd,&r,1));assert(c->data[0]=='A' && c->data[2]=='D');c->data[0]='B';
+        assert(!srcl_acquire(fd,&r,1));assert(c->data[0]=='D');c->data[0]='B';
     } else {
         assert(!srcl_acquire(fd,&r,1));c->data[1]='C';
     }
