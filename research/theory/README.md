@@ -17,3 +17,5 @@ do not treat a practical combination as proof of originality.
 See [dynamic ownership](dynamic-ownership.md) for the owner-only deletion lower bound and logarithmic endpoint query reference.
 
 See [composition](composition.md) for exact projected eligibility, atomic publication and local-order counterexamples.
+
+See [priority-sensitive admission](priority-admission.md) for exact minimum-ticket overlap queries and their costs.
