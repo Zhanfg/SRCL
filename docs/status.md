@@ -11,3 +11,6 @@
 | Fairness / general composition / crash recovery | Restricted to stated cooperative assumptions |
 | Novelty and full manuscript | Not established; quality gate required |
 | Android device boot / suspend / energy | Not tested |
+
+## Theory-first scope
+The first manuscript is a theoretical-method study; see [research/theory](../research/theory/README.md). Android device, GKI and energy checks are engineering follow-up, not manuscript acceptance gates.
