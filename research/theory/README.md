@@ -15,3 +15,5 @@ results. Continue literature review and exact-semantics comparator evaluation;
 do not treat a practical combination as proof of originality.
 
 See [dynamic ownership](dynamic-ownership.md) for the owner-only deletion lower bound and logarithmic endpoint query reference.
+
+See [composition](composition.md) for exact projected eligibility, atomic publication and local-order counterexamples.

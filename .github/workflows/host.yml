@@ -21,6 +21,7 @@ jobs:
       - run: python3 verification/representation_equivalence.py
       - run: python3 verification/resource_algebra.py
       - run: python3 verification/dynamic_ownership.py
+      - run: python3 verification/compositional_admission.py
       - run: python3 verification/broker_model.py
 
       - run: python3 research/tools/test_preflight.py
