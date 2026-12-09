@@ -19,3 +19,5 @@ See [dynamic ownership](dynamic-ownership.md) for the owner-only deletion lower 
 See [composition](composition.md) for exact projected eligibility, atomic publication and local-order counterexamples.
 
 See [priority-sensitive admission](priority-admission.md) for exact minimum-ticket overlap queries and their costs.
+
+See [compressed priority index](compressed-priority.md) and [unified manuscript plan](manuscript-plan.md).
