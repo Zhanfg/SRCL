@@ -24,6 +24,7 @@ jobs:
       - run: python3 verification/compositional_admission.py
       - run: python3 verification/priority_admission.py
       - run: python3 verification/compressed_priority.py
+      - run: python3 verification/owner_state_equivalence.py
       - run: python3 verification/broker_model.py
 
       - run: python3 research/tools/test_preflight.py
