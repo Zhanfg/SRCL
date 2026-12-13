@@ -10,7 +10,7 @@ Research prototype: conflict model, multiple host coordination/index comparators
 ## Layout
 | Path | Role |
 |---|---|
-| core | Reference model and future data structure |
+| core | Reference coordination models and indexes |
 | kernel | Authorized kernel integration |
 | adapters | Per-kernel adapters |
 | runtime | Native runtime |
@@ -25,6 +25,13 @@ Research prototype: conflict model, multiple host coordination/index comparators
 Run `make test` on a C11 host. See [status](docs/status.md) and [architecture](docs/architecture.md).
 
 Targets: Android GKI ARM64 6.6 first; 6.12 and 6.18 independently validated later.
+
+## Research reproduction
+The [P0 research protocol](docs/P0_RESEARCH.md) documents the sequential
+priority-index comparison, compression ablation, host benchmarks and
+implementation complexity. See the [theory notes](research/theory/README.md)
+for assumptions and derivations. Research snapshots are separate from
+device-qualified releases.
 
 ## License
 GPL-2.0-only. Review third-party licensing before imports.
