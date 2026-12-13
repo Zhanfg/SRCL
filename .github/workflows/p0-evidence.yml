@@ -1,0 +1,42 @@
+name: P0 theory evidence
+on:
+  pull_request:
+    paths:
+      - 'verification/**'
+      - '.github/workflows/p0-evidence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Serialized paired dataset and exact replay
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          python3 verification/p0_evidence.py --output evidence
+          python3 verification/p0_evidence.py --dataset evidence/dataset.json --output replay
+          cmp evidence/dataset.json replay/dataset.json
+          cmp evidence/results.json replay/results.json
+          cmp evidence/summary.json replay/summary.json
+      - name: Existing theoretical witnesses
+        run: |
+          set -o pipefail
+          for name in resource_algebra representation_equivalence dynamic_ownership composition compositional_admission priority_admission compressed_priority owner_state_equivalence; do
+            python3 "verification/$name.py" | tee "evidence/$name.log"
+          done
+      - name: Provenance and checksums
+        run: |
+          git rev-parse HEAD > evidence/commit.txt
+          git rev-parse HEAD^{tree} > evidence/tree.txt
+          python3 --version > evidence/environment.txt
+          uname -sm >> evidence/environment.txt
+          echo "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> evidence/environment.txt
+          (cd evidence && sha256sum *.json *.log *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p0-theory-evidence
+          path: evidence/
